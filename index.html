@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Convert feet to Inches</title>
+
+  <style>
+    body {
+      background-color:#F4F4F4;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-heading {
+      text-align: center;
+      color: #005461;
+      font-size: 30px;
+    }
+
+    .container {
+      margin-top: 20px;
+      border: 1px solid #000;
+      width: 300px;
+      margin: 0 auto;
+      padding: 30px 25px;
+      border-radius: 5px;
+      background-color: #018790;
+      text-align: center;
+    }
+
+    .input-number {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 20px;
+      border: none;
+    }
+
+    .input-number:focus {
+      outline: none;
+      box-shadow: 0 0 5px #6d94c5;
+    }
+
+    .btn-calculate {
+      background-color: #FFB76C;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      margin: auto 20px ;
+      border-radius: 15px;
+    }
+    .btn-clear{
+        background-color: red;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 15px;
+        
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="app-heading">Convert feet to Inches</h1>
+
+  <div class="container">
+    <input type="number" id="feet" placeholder="Enter feet value" class="input-number">
+    <div id="result"></div>
+    <button class="btn-calculate" onclick="convert()">Convert to Inchaes</button>
+    <button class="btn-clear" onclick="clearData()">Clear</button>
+    
+  </div>
+
+  <script>
+    function convert() {
+      const feet = parseFloat(document.getElementById("feet").value);
+      const inches = feet * 12 ;
+      document.getElementById("result").innerText = `${feet} feet = ${inches.toFixed(2)} inches`;
+    }
+    function clearData() {
+         document.getElementById("feet").value = "";
+    document.getElementById("result").innerText = "";
+    }
+  </script>
+
+</body>
+</html>
